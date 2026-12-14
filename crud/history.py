@@ -17,7 +17,6 @@ async def add_history(db: AsyncSession, user_id: int, news_id: int):
     if existing_history:
         existing_history.view_time = datetime.now()
         await db.commit()
-        await db.refresh(existing_history)
         return existing_history
     else:
         history = History(user_id=user_id, news_id=news_id)

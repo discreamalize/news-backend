@@ -20,7 +20,7 @@ async def register(user_data: UserRequest, db: AsyncSession = Depends(get_db)):
     # 根据用户名查询数据库
     db_user = await users.get_user_by_username(db, user_data.username)
     if db_user:
-        return Result.error("用户已存在", 400)
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="用户已存在")
 
     # 新增用户
     user = await users.create_user(db, user_data)

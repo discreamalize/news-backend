@@ -27,5 +27,3 @@ async def get_db():
         except Exception:
             await session.rollback()  # 发生异常时回滚事务
             raise  # 重新抛出异常以便上层处理
-        finally:
-            await session.close()  # 关闭会话，释放资源

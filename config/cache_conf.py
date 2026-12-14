@@ -33,7 +33,7 @@ async def get_json_cache(key: str):
     try:
         data = await redis_client.get(key)
         if data:
-            return json.loads(data)  # 序列化
+            return json.loads(data)  # 反序列化（字符串转列表或字典）
         return None
     except Exception as e:
         print(f"获取 JSON 缓存失败：{e}")
@@ -44,7 +44,7 @@ async def get_json_cache(key: str):
 async def set_cache(key: str, value: Any, expire: int = 3600):
     try:
         if isinstance(value, (dict, list)):
-            # 转字符串再存
+            # 转字符串再存，序列化（列表或字典转字符串）
             value = json.dumps(value, ensure_ascii=False)  # 中文正常保存
         await redis_client.setex(key, expire, value)
         return True
